@@ -1,0 +1,6 @@
+record_id,timestamp_utc,map_identifier,dataset_source,grid_rows,grid_columns,start_row,start_column,goal_row,goal_column,algorithm,parameters,success,success_rate,path_length,path_cost,execution_time_ms,nodes_expanded,peak_frontier_size
+1a548e20-612a-411a-85af-b1c71bb75f44,2026-12-10T10:34:13.580134+00:00,map_1,local_image,20,20,10,4,4,15,BFS,{},True,1.0,17,17,2.0906,211,20
+3456f190-2016-4eda-8ccb-85cc9fe4a186,2026-12-10T10:34:13.582884+00:00,map_1,local_image,20,20,10,4,4,15,DFS,{},True,1.0,45,45,2.2794,211,66
+56d1fd99-2e47-4f02-ac76-b0ccbd43561d,2026-12-10T10:34:13.592953+00:00,map_1,local_image,20,20,10,4,4,15,DLS,"{""max_depth"": 30}",True,1.0,29,29,9.91,913,39
+bc695337-cca8-4e62-ad30-53b82da6820d,2026-12-10T10:34:13.634430+00:00,map_1,local_image,20,20,10,4,4,15,IDS,"{""max_depth"": 30}",True,1.0,17,17,41.3551,3710,27
+dc4b762a-0e9f-4ba7-8637-d4c3adc03add,2026-12-10T10:34:13.636008+00:00,map_1,local_image,20,20,10,4,4,15,UCS,{},True,1.0,17,17,1.4217,211,20

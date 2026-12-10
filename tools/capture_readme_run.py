@@ -18,6 +18,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="New output directory")
     parser.add_argument("--desktop", action="store_true", help="Show the native application window")
+    parser.add_argument("--custom-only", action="store_true", help="Capture only the Custom images experiment")
     args = parser.parse_args()
     if not args.desktop:
         os.environ["QT_QPA_PLATFORM"] = "offscreen"
@@ -136,37 +137,38 @@ def main():
         QMetaObject.invokeMethod(generate_button, "clicked")
         assert custom.gridReady and not custom.errorMessage, custom.errorMessage
         assert custom._occupancy_grid is not initial_grid, "Regenerate grid did not rebuild the occupancy grid"
+        assert custom.datasetSource == "local_image" and not custom.isBarnMap
         compare(custom, "custom", source, (10, 4), (4, 15))
         capture("custom-images.png")
         dialog = window.findChild(QObject, "comparisonDialog")
         QMetaObject.invokeMethod(dialog, "open")
         capture("algorithm-comparison.png")
         QMetaObject.invokeMethod(dialog, "close")
-        settle()
+        if not args.custom_only:
+            settle()
+            source = ROOT / "data/dataset/grid_files/grid_0.npy"
+            custom.selectSection("barn")
+            barn.importBarnMap(str(source))
+            compare(barn, "barn", source, (3, 3), (10, 10))
+            capture("barn-library.png")
+            QMetaObject.invokeMethod(dialog, "open")
+            capture("barn-comparison.png")
+            QMetaObject.invokeMethod(dialog, "close")
+            settle()
 
-        source = ROOT / "data/dataset/grid_files/grid_0.npy"
-        custom.selectSection("barn")
-        barn.importBarnMap(str(source))
-        compare(barn, "barn", source, (3, 3), (10, 10))
-        capture("barn-library.png")
-        QMetaObject.invokeMethod(dialog, "open")
-        capture("barn-comparison.png")
-        QMetaObject.invokeMethod(dialog, "close")
-        settle()
-
-        source = ROOT / "data/dataset/cspace_files/cspace_0.npy"
-        barn.importBarnMap(str(source))
-        # Keep the map selector consistent with the programmatically imported map.
-        selector = window.findChild(QObject, "barnMapSelector")
-        for index, entry in enumerate(barn.barnMaps):
-            if Path(entry["path"]) == source:
-                selector.setProperty("currentIndex", index)
-                break
-        compare(barn, "barn-cspace", source, (5, 8), (15, 22))
-        capture("barn-cspace-library.png")
-        QMetaObject.invokeMethod(dialog, "open")
-        capture("barn-cspace-comparison.png")
-        QMetaObject.invokeMethod(dialog, "close")
+            source = ROOT / "data/dataset/cspace_files/cspace_0.npy"
+            barn.importBarnMap(str(source))
+            # Keep the map selector consistent with the programmatically imported map.
+            selector = window.findChild(QObject, "barnMapSelector")
+            for index, entry in enumerate(barn.barnMaps):
+                if Path(entry["path"]) == source:
+                    selector.setProperty("currentIndex", index)
+                    break
+            compare(barn, "barn-cspace", source, (5, 8), (15, 22))
+            capture("barn-cspace-library.png")
+            QMetaObject.invokeMethod(dialog, "open")
+            capture("barn-cspace-comparison.png")
+            QMetaObject.invokeMethod(dialog, "close")
         (output / "setup.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     finally:
         custom.cleanup()
