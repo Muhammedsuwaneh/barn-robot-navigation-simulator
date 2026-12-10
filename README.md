@@ -18,11 +18,11 @@ The table reports path length in moves.
 
 ### Custom images page
 
-The **2026-12-10** run used `data/maps/map_1.png` with default Otsu preprocessing, dark obstacles, no morphology, **64-pixel cells**, and a **50% obstacle threshold**. The resulting **20 × 20** grid had **118 occupied** and **282 free** cells. The screenshot shows the original image, binary preview, and the 17-move BFS route from `(10, 4)` to `(4, 15)` with explored cells enabled.
+Captured from the Qt application on `main` at commit `79ea3c5` on **2026-12-10 at 10:50 TRT**. The test used `data/maps/map_1.png` with default Otsu preprocessing, dark obstacles, no morphology, **64-pixel cells**, and a **50% obstacle threshold**. The resulting **20 × 20** grid had **118 occupied** and **282 free** cells. The screenshot shows the original image, binary preview, and the 17-move BFS route from `(10, 4)` to `(4, 15)` with explored cells enabled.
 
 ![Custom images page showing the original map, binary preview, and 17-move BFS route on the occupancy grid](docs/experiments/2026-12-10-custom/custom-images.png)
 
-All five algorithms found a route in the same run. [CSV results](docs/experiments/2026-12-10-custom/custom-comparison.csv) and [JSON results](docs/experiments/2026-12-10-custom/custom-comparison.json)
+All five algorithms found a route in the same run. Path lengths, costs, node expansions, and peak frontier sizes matched the previous capture. The layout also matched, with only the timing display changing on the workspace. All 16 Qt smoke tests passed. [CSV results](docs/experiments/2026-12-10-custom/custom-comparison.csv) and [JSON results](docs/experiments/2026-12-10-custom/custom-comparison.json)
 
 ### BARN library screenshots
 

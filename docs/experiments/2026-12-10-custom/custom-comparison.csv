@@ -1,6 +1,6 @@
 record_id,timestamp_utc,map_identifier,dataset_source,grid_rows,grid_columns,start_row,start_column,goal_row,goal_column,algorithm,parameters,success,success_rate,path_length,path_cost,execution_time_ms,nodes_expanded,peak_frontier_size
-4072009e-52cb-43cf-8bc8-79a3dfc1a9b0,2026-12-10T07:44:41.222022+00:00,map_1,local_image,20,20,10,4,4,15,BFS,{},True,1.0,17,17,4.9355,211,20
-f37a6d83-802d-49f9-9375-819b37820376,2026-12-10T07:44:41.224528+00:00,map_1,local_image,20,20,10,4,4,15,DFS,{},True,1.0,45,45,2.1486,211,66
-f3cf2eeb-3791-496f-ba95-fe3f19cc552a,2026-12-10T07:44:41.251644+00:00,map_1,local_image,20,20,10,4,4,15,DLS,"{""max_depth"": 30}",True,1.0,29,29,26.9194,913,39
-d8a8f7c5-d49d-47a6-af27-b0a65505d182,2026-12-10T07:44:41.344558+00:00,map_1,local_image,20,20,10,4,4,15,IDS,"{""max_depth"": 30}",True,1.0,17,17,92.7463,3710,27
-78e59b28-206e-4ec3-810c-7bb243d68d8f,2026-12-10T07:44:41.348495+00:00,map_1,local_image,20,20,10,4,4,15,UCS,{},True,1.0,17,17,3.5722,211,20
+3ec115d6-6924-4424-8ad9-642054779626,2026-12-10T07:50:41.636302+00:00,map_1,local_image,20,20,10,4,4,15,BFS,{},True,1.0,17,17,4.0425,211,20
+e6da6f92-d8e9-4e03-ac2c-5ffc0fed1683,2026-12-10T07:50:41.644730+00:00,map_1,local_image,20,20,10,4,4,15,DFS,{},True,1.0,45,45,8.08,211,66
+c2496977-c350-4292-97c0-cb88fc9fe2f4,2026-12-10T07:50:41.679094+00:00,map_1,local_image,20,20,10,4,4,15,DLS,"{""max_depth"": 30}",True,1.0,29,29,33.9342,913,39
+a3ee32dc-a61f-4594-9680-68c523241804,2026-12-10T07:50:41.797989+00:00,map_1,local_image,20,20,10,4,4,15,IDS,"{""max_depth"": 30}",True,1.0,17,17,118.6432,3710,27
+75d16f6f-b898-424b-a1e5-39433572782d,2026-12-10T07:50:41.801099+00:00,map_1,local_image,20,20,10,4,4,15,UCS,{},True,1.0,17,17,2.9639,211,20

@@ -1,7 +1,7 @@
 [
   {
-    "record_id": "4072009e-52cb-43cf-8bc8-79a3dfc1a9b0",
-    "timestamp_utc": "2026-12-10T07:44:41.222022+00:00",
+    "record_id": "3ec115d6-6924-4424-8ad9-642054779626",
+    "timestamp_utc": "2026-12-10T07:50:41.636302+00:00",
     "map_identifier": "map_1",
     "dataset_source": "local_image",
     "grid_rows": 20,
@@ -16,13 +16,13 @@
     "success_rate": 1.0,
     "path_length": 17,
     "path_cost": 17,
-    "execution_time_ms": 4.9355,
+    "execution_time_ms": 4.0425,
     "nodes_expanded": 211,
     "peak_frontier_size": 20
   },
   {
-    "record_id": "f37a6d83-802d-49f9-9375-819b37820376",
-    "timestamp_utc": "2026-12-10T07:44:41.224528+00:00",
+    "record_id": "e6da6f92-d8e9-4e03-ac2c-5ffc0fed1683",
+    "timestamp_utc": "2026-12-10T07:50:41.644730+00:00",
     "map_identifier": "map_1",
     "dataset_source": "local_image",
     "grid_rows": 20,
@@ -37,13 +37,13 @@
     "success_rate": 1.0,
     "path_length": 45,
     "path_cost": 45,
-    "execution_time_ms": 2.1486,
+    "execution_time_ms": 8.08,
     "nodes_expanded": 211,
     "peak_frontier_size": 66
   },
   {
-    "record_id": "f3cf2eeb-3791-496f-ba95-fe3f19cc552a",
-    "timestamp_utc": "2026-12-10T07:44:41.251644+00:00",
+    "record_id": "c2496977-c350-4292-97c0-cb88fc9fe2f4",
+    "timestamp_utc": "2026-12-10T07:50:41.679094+00:00",
     "map_identifier": "map_1",
     "dataset_source": "local_image",
     "grid_rows": 20,
@@ -60,13 +60,13 @@
     "success_rate": 1.0,
     "path_length": 29,
     "path_cost": 29,
-    "execution_time_ms": 26.9194,
+    "execution_time_ms": 33.9342,
     "nodes_expanded": 913,
     "peak_frontier_size": 39
   },
   {
-    "record_id": "d8a8f7c5-d49d-47a6-af27-b0a65505d182",
-    "timestamp_utc": "2026-12-10T07:44:41.344558+00:00",
+    "record_id": "a3ee32dc-a61f-4594-9680-68c523241804",
+    "timestamp_utc": "2026-12-10T07:50:41.797989+00:00",
     "map_identifier": "map_1",
     "dataset_source": "local_image",
     "grid_rows": 20,
@@ -83,13 +83,13 @@
     "success_rate": 1.0,
     "path_length": 17,
     "path_cost": 17,
-    "execution_time_ms": 92.7463,
+    "execution_time_ms": 118.6432,
     "nodes_expanded": 3710,
     "peak_frontier_size": 27
   },
   {
-    "record_id": "78e59b28-206e-4ec3-810c-7bb243d68d8f",
-    "timestamp_utc": "2026-12-10T07:44:41.348495+00:00",
+    "record_id": "75d16f6f-b898-424b-a1e5-39433572782d",
+    "timestamp_utc": "2026-12-10T07:50:41.801099+00:00",
     "map_identifier": "map_1",
     "dataset_source": "local_image",
     "grid_rows": 20,
@@ -104,7 +104,7 @@
     "success_rate": 1.0,
     "path_length": 17,
     "path_cost": 17,
-    "execution_time_ms": 3.5722,
+    "execution_time_ms": 2.9639,
     "nodes_expanded": 211,
     "peak_frontier_size": 20
   }
