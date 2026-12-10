@@ -1,0 +1,36 @@
+{
+  "python": "3.13.12",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "opencv": "5.0.0",
+  "numpy": "2.5.4",
+  "pyqt": "6.12.0",
+  "qt": "6.12.0",
+  "qt_platform": "windows",
+  "movement": "Up, Down, Left, Right; unit costs",
+  "custom_processing": {
+    "otsu": false,
+    "adaptive": false,
+    "morphology": "none",
+    "threshold": 95,
+    "light_pixels_are_obstacles": false,
+    "cell_size_px": 32,
+    "obstacle_threshold_percent": 50
+  },
+  "depth_limit": 30,
+  "maps": {
+    "custom": {
+      "source": "data/maps/map_2.png",
+      "sha256": "59320644e50d2367a9d08dd2088c72247543f148629c58cf048ce13fc2df877b",
+      "start": [
+        22,
+        14
+      ],
+      "goal": [
+        9,
+        27
+      ],
+      "grid_rows": 40,
+      "grid_columns": 40
+    }
+  }
+}

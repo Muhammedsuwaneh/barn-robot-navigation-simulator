@@ -6,11 +6,11 @@ The project supports course experiments with custom images and compatible maps f
 
 ## Application screenshots and test setup
 
-The screenshots were captured from the native Windows Qt window at **1600 × 1000** on **2026-12-10**. The **Custom images** screenshots and exports come from the **13:34 TRT** run on the warehouse photo. The **BARN library** screenshots and exports come from the earlier BARN run. The capture script verified each path's endpoints, free cells, adjacent moves, and matching length and cost. The comparisons used four-directional unit-cost movement and a DLS/IDS depth limit of **30**. Coordinates are zero-based `(row, column)`.
+The screenshots were captured from the native Windows Qt window at **1600 × 1000** on **2026-12-10**. The **Custom images** screenshots and exports use `map_2.png` from the repository’s maps folder. The **BARN library** screenshots and exports come from the earlier BARN run. The capture script verified each path's endpoints, free cells, adjacent moves, and matching length and cost. The comparisons used four-directional unit-cost movement and a DLS/IDS depth limit of **30**. Coordinates are zero-based `(row, column)`.
 
 | Page | Source map | Grid | Start | Goal | BFS | DFS | DLS | IDS | UCS |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Custom images | `data/maps/map_1.png` | 20x20 | `(10, 4)` | `(4, 15)` | 17 | 45 | 29 | 17 | 17 |
+| Custom images | `data/maps/map_2.png` | 40x40 | `(22, 14)` | `(9, 27)` | 26 | 156 | 30 | 26 | 26 |
 | BARN library (raw) | `data/dataset/grid_files/grid_0.npy` | 30x30 | `(3, 3)` | `(10, 10)` | 14 | 108 | 30 | 14 | 14 |
 | BARN library (C-space) | `data/dataset/cspace_files/cspace_0.npy` | 30x30 | `(5, 8)` | `(15, 22)` | 24 | 56 | 30 | 24 | 24 |
 
@@ -18,17 +18,19 @@ The table reports path length in moves.
 
 ### Custom images page
 
-The **Occupancy grid** on the right was generated from the warehouse photo on the left. To reproduce it in the app:
+The first screenshot shows the **Occupancy grid** immediately after the app generated it from the custom photo.
 
-1. On **Custom images**, click **Load environment image** and select [`data/maps/map_1.png`](data/maps/map_1.png).
-2. Keep the default Otsu preprocessing for dark obstacles. Set **Cell size** to **64 px** and **Obstacle** to **50%**.
-3. Click **Generate grid**, then click **Regenerate grid** to rebuild it from the binary preview. The resulting **20 × 20** grid has **118 occupied cells** and **282 free cells**.
+1. On **Custom images**, click **Load environment image** and select [`data/maps/map_2.png`](data/maps/map_2.png).
+2. Open **Adjust image settings**, turn off **Automatic Otsu threshold**, and set **Fixed threshold** to **95**. Set **Cell size** to **32 px** and **Obstacle** to **50%**.
+3. Click **Generate grid**. The resulting **40 × 40** grid has **510 occupied cells** and **1,090 free cells**.
 
-The screenshot includes the 17-move BFS route from `(10, 4)` to `(4, 15)`.
+![Custom images page immediately after generating the 40 × 40 occupancy grid from map_2.png](docs/experiments/2026-12-10-map-2/custom-images.png)
 
-![Custom images page showing the warehouse image, its binary preview, and the 17-move BFS route on the regenerated occupancy grid](docs/experiments/2026-12-10-custom-refresh/custom-images.png)
+The experiment used **Start** `(22, 14)` and **Goal** `(9, 27)`. The second screenshot shows the 26-move BFS route on the generated grid.
 
-All five algorithms reached the goal on the regenerated grid. [CSV results](docs/experiments/2026-12-10-custom-refresh/custom-comparison.csv) and [JSON results](docs/experiments/2026-12-10-custom-refresh/custom-comparison.json)
+![Custom images page showing the start, goal, and 26-move BFS route on the generated grid](docs/experiments/2026-12-10-map-2/custom-route.png)
+
+All five algorithms reached the goal. [CSV results](docs/experiments/2026-12-10-map-2/custom-comparison.csv) and [JSON results](docs/experiments/2026-12-10-map-2/custom-comparison.json)
 
 ### BARN library screenshots
 
@@ -50,9 +52,9 @@ The raw and C-space maps use separate valid endpoints; compare algorithms within
 
 ## Short comparison analysis
 
-BFS, UCS, and IDS tied for the shortest route on each map. On the regenerated warehouse grid, they found routes of 17 moves. BFS and UCS each expanded 211 nodes, while IDS expanded 3,710. DFS returned a 45-move route and DLS returned a 29-move route. Each comparison used one trial per algorithm, so the timing measurements describe those individual trials.
+BFS, UCS, and IDS tied for the shortest route on each map. On the grid generated from `map_2.png`, they found routes of **26 moves**. DLS returned a **30-move** route, and DFS returned a **156-move** route. Each comparison used one trial per algorithm, so the timing measurements describe those individual trials.
 
-![Custom-image comparison showing all five algorithm results and the timing chart for the regenerated warehouse grid](docs/experiments/2026-12-10-custom-refresh/algorithm-comparison.png)
+![Custom-image comparison showing all five algorithm results and the timing chart for map_2.png](docs/experiments/2026-12-10-map-2/algorithm-comparison.png)
 
 ## Reproducing the comparisons
 
@@ -62,7 +64,7 @@ With the runtime dependencies installed, run this command from the repository ro
 python tools/capture_readme_run.py --desktop --custom-only --output docs/experiments/repeat-run
 ```
 
-The script opens the Qt window, runs the custom-image comparison, validates each path, and saves screenshots, CSV and JSON exports, and setup metadata. Omit `--custom-only` to include the BARN comparisons, or omit `--desktop` to run offscreen. Timings and run identifiers vary between executions. [Custom run setup](docs/experiments/2026-12-10-custom-refresh/setup.json), [custom experiment history](docs/experiments/2026-12-10-custom-refresh/experiments.csv), and [earlier BARN run setup](docs/experiments/2026-12-10-current-ui/setup.json)
+The script opens the Qt window, runs the custom-image comparison, validates each path, and saves screenshots, CSV and JSON exports, and setup metadata. Omit `--custom-only` to include the BARN comparisons, or omit `--desktop` to run offscreen. Timings and run identifiers vary between executions. [Custom run setup](docs/experiments/2026-12-10-map-2/setup.json), [custom experiment history](docs/experiments/2026-12-10-map-2/experiments.csv), and [earlier BARN run setup](docs/experiments/2026-12-10-current-ui/setup.json)
 
 Planned improvements include repeated trials with mean and standard-deviation reporting, more maps and unreachable-goal cases, A* search, and robot-clearance-aware grid generation.
 

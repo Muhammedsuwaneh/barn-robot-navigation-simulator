@@ -53,7 +53,8 @@ def main():
     window = sip.cast(engine.rootObjects()[0], QQuickWindow)
     barn = window.property("barnViewModel")
     window.resize(1600, 1000)
-    custom_cell_size = 64
+    custom_cell_size = 32
+    custom_threshold = 95
     metadata = {
         "python": platform.python_version(), "platform": platform.platform(),
         "opencv": cv2.__version__, "numpy": np.__version__,
@@ -61,7 +62,8 @@ def main():
         "qt_platform": application.platformName(),
         "movement": "Up, Down, Left, Right; unit costs",
         "custom_processing": {
-            "otsu": True, "adaptive": False, "morphology": "none",
+            "otsu": False, "adaptive": False, "morphology": "none",
+            "threshold": custom_threshold,
             "light_pixels_are_obstacles": False,
             "cell_size_px": custom_cell_size, "obstacle_threshold_percent": 50,
         },
@@ -124,9 +126,11 @@ def main():
         print(label, json.dumps(model.comparisonRows), flush=True)
 
     try:
-        source = ROOT / "data/maps/map_1.png"
+        source = ROOT / "data/maps/map_2.png"
         custom.resetProcessing()
         custom.loadImage(str(source))
+        custom.otsuThreshold = False
+        custom.threshold = custom_threshold
         custom.gridCellSizePx = custom_cell_size
         custom.obstacleThresholdPercent = 50
         generate_button = window.findChild(QObject, "generateGridButton")
@@ -138,8 +142,9 @@ def main():
         assert custom.gridReady and not custom.errorMessage, custom.errorMessage
         assert custom._occupancy_grid is not initial_grid, "Regenerate grid did not rebuild the occupancy grid"
         assert custom.datasetSource == "local_image" and not custom.isBarnMap
-        compare(custom, "custom", source, (10, 4), (4, 15))
         capture("custom-images.png")
+        compare(custom, "custom", source, (22, 14), (9, 27))
+        capture("custom-route.png")
         dialog = window.findChild(QObject, "comparisonDialog")
         QMetaObject.invokeMethod(dialog, "open")
         capture("algorithm-comparison.png")
