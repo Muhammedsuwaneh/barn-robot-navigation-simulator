@@ -1,0 +1,16 @@
+record_id,timestamp_utc,map_identifier,dataset_source,grid_rows,grid_columns,start_row,start_column,goal_row,goal_column,algorithm,parameters,success,success_rate,path_length,path_cost,execution_time_ms,nodes_expanded,peak_frontier_size
+7f179037-12f4-4873-b378-b892c2730f35,2026-12-10T07:55:42.050693+00:00,map_1,local_image,20,20,10,4,4,15,BFS,{},True,1.0,17,17,1.9052,211,20
+c11dd607-445f-4ba8-a198-7ba10869c316,2026-12-10T07:55:42.053754+00:00,map_1,local_image,20,20,10,4,4,15,DFS,{},True,1.0,45,45,2.3907,211,66
+e37b03b2-f63f-4713-8d9f-f7a15192b190,2026-12-10T07:55:42.067336+00:00,map_1,local_image,20,20,10,4,4,15,DLS,"{""max_depth"": 30}",True,1.0,29,29,13.3637,913,39
+7927cf58-ed65-4011-8a43-525d8b5cc4d3,2026-12-10T07:55:42.116586+00:00,map_1,local_image,20,20,10,4,4,15,IDS,"{""max_depth"": 30}",True,1.0,17,17,49.0733,3710,27
+5976dc0d-3716-4cbc-83ce-3bdc5abfb825,2026-12-10T07:55:42.118959+00:00,map_1,local_image,20,20,10,4,4,15,UCS,{},True,1.0,17,17,2.1622,211,20
+52e8ded9-8c2f-45f2-9bea-91355d92134b,2026-12-10T07:55:43.809216+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,BFS,{},True,1.0,14,14,1.214,165,20
+a6ad5939-c86b-4b32-8506-35bc1dca20c6,2026-12-10T07:55:43.810171+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,DFS,{},True,1.0,108,108,0.8589,143,141
+1e98b6e7-cecd-4f56-af02-ca6fe197d8f8,2026-12-10T07:55:43.812573+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,DLS,"{""max_depth"": 30}",True,1.0,30,30,2.3242,227,29
+aab86fc9-f762-47f5-90a1-aa4f28571d28,2026-12-10T07:55:43.837006+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,IDS,"{""max_depth"": 30}",True,1.0,14,14,24.3114,1856,25
+78157683-99e1-453b-b7ec-817dedab6193,2026-12-10T07:55:43.839452+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,UCS,{},True,1.0,14,14,2.2531,165,20
+d6e4f37b-de3e-4f8c-8e54-a7dc11bd3f4f,2026-12-10T07:55:44.959764+00:00,BARN/cspace_0,BARN,30,30,5,8,15,22,BFS,{},True,1.0,24,24,3.6777,258,21
+42ea8a6c-8719-4e26-94d0-fd84b2c1c73e,2026-12-10T07:55:44.965526+00:00,BARN/cspace_0,BARN,30,30,5,8,15,22,DFS,{},True,1.0,56,56,5.4637,255,74
+62a18a0b-dc55-49cc-a8e1-eca76014b5b0,2026-12-10T07:55:44.992505+00:00,BARN/cspace_0,BARN,30,30,5,8,15,22,DLS,"{""max_depth"": 30}",True,1.0,30,30,26.6154,953,41
+5d9d4fbc-2e21-4e92-824c-4adaa669244c,2026-12-10T07:55:45.095610+00:00,BARN/cspace_0,BARN,30,30,5,8,15,22,IDS,"{""max_depth"": 30}",True,1.0,24,24,102.9402,7316,36
+4d8194b9-e500-4605-9edc-d7cfff3f9449,2026-12-10T07:55:45.099523+00:00,BARN/cspace_0,BARN,30,30,5,8,15,22,UCS,{},True,1.0,24,24,3.7514,258,21

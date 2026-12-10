@@ -6,7 +6,7 @@ The project supports course experiments with custom images and compatible maps f
 
 ## Application screenshots and test setup
 
-On **2026-12-10**, the Qt application started and exited successfully on Windows using the offscreen platform. A separate run at 1600x1000 exercised **Custom images** and **BARN library**. All five algorithms (BFS, DFS, DLS, IDS, UCS) found valid paths on each of the three maps. Each path was checked for correct endpoints, free cells, adjacent moves, and matching length and cost. Each map produced five matching CSV and JSON records. All comparisons used four-directional unit-cost movement and a DLS/IDS depth limit of **30**. Coordinates are zero-based `(row, column)`.
+All six screenshots were captured from the native Windows Qt window at **1600 × 1000** on **2026-12-10**, using commit `3a3ec76`. The same run exercised **Custom images** and **BARN library** and produced the comparison exports linked below. All 15 searches returned valid paths. The capture script verified each path's endpoints, free cells, adjacent moves, and matching length and cost. The comparisons used four-directional unit-cost movement and a DLS/IDS depth limit of **30**. Coordinates are zero-based `(row, column)`.
 
 | Page | Source map | Grid | Start | Goal | BFS | DFS | DLS | IDS | UCS |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -18,30 +18,25 @@ The table reports path length in moves.
 
 ### Custom images page
 
-Captured from the Qt application on `main` at commit `79ea3c5` on **2026-12-10 at 10:50 TRT**. The test used `data/maps/map_1.png` with default Otsu preprocessing, dark obstacles, no morphology, **64-pixel cells**, and a **50% obstacle threshold**. The resulting **20 × 20** grid had **118 occupied** and **282 free** cells. The screenshot shows the original image, binary preview, and the 17-move BFS route from `(10, 4)` to `(4, 15)` with explored cells enabled.
+The test used `data/maps/map_1.png` with default Otsu preprocessing, dark obstacles, no morphology, **64-pixel cells**, and a **50% obstacle threshold**. The resulting **20 × 20** grid had **118 occupied** and **282 free** cells. The screenshot shows the original image, binary preview, and the 17-move BFS route from `(10, 4)` to `(4, 15)` with explored cells enabled.
 
-![Custom images page showing the original map, binary preview, and 17-move BFS route on the occupancy grid](docs/experiments/2026-12-10-custom/custom-images.png)
+![Custom images page showing the original map, binary preview, and 17-move BFS route on the occupancy grid](docs/experiments/2026-12-10-current-ui/custom-images.png)
 
-All five algorithms found a route in the same run. Path lengths, costs, node expansions, and peak frontier sizes matched the previous capture. The layout also matched, with only the timing display changing on the workspace. All 16 Qt smoke tests passed. [CSV results](docs/experiments/2026-12-10-custom/custom-comparison.csv) and [JSON results](docs/experiments/2026-12-10-custom/custom-comparison.json)
+Custom-image comparison exports. [CSV results](docs/experiments/2026-12-10-current-ui/custom-comparison.csv) and [JSON results](docs/experiments/2026-12-10-current-ui/custom-comparison.json)
 
 ### BARN library screenshots
 
-The BARN screenshots and exports are from **2026-11-17**. That run used the same endpoints as the December run and reported the same path lengths.
+**BARN raw grid.** [CSV results](docs/experiments/2026-12-10-current-ui/barn-comparison.csv) and [JSON results](docs/experiments/2026-12-10-current-ui/barn-comparison.json)
 
-- BARN raw grid [CSV](docs/experiments/2026-11-17-barn/barn-comparison.csv) and [JSON](docs/experiments/2026-11-17-barn/barn-comparison.json)
-- BARN C-space grid [CSV](docs/experiments/2026-11-17-barn/barn-cspace-comparison.csv) and [JSON](docs/experiments/2026-11-17-barn/barn-cspace-comparison.json)
+![BARN library page showing grid_0 and the 14-move BFS route](docs/experiments/2026-12-10-current-ui/barn-library.png)
 
-**BARN library: raw map and comparison**
+![All five algorithm results and timing chart for the raw BARN grid_0 map](docs/experiments/2026-12-10-current-ui/barn-comparison.png)
 
-![BARN library page showing grid_0 and the 14-move BFS route](docs/experiments/2026-11-17-barn/barn-library.png)
+**BARN C-space grid.** [CSV results](docs/experiments/2026-12-10-current-ui/barn-cspace-comparison.csv) and [JSON results](docs/experiments/2026-12-10-current-ui/barn-cspace-comparison.json)
 
-![All five algorithm results and timing chart for the raw BARN grid_0 map](docs/experiments/2026-11-17-barn/barn-comparison.png)
+![BARN library page showing cspace_0 and the 24-move BFS route](docs/experiments/2026-12-10-current-ui/barn-cspace-library.png)
 
-**BARN library: C-space map and comparison**
-
-![BARN library page showing cspace_0 and the 24-move BFS route](docs/experiments/2026-11-17-barn/barn-cspace-library.png)
-
-![All five algorithm results and timing chart for the BARN cspace_0 map](docs/experiments/2026-11-17-barn/barn-cspace-comparison.png)
+![All five algorithm results and timing chart for the BARN cspace_0 map](docs/experiments/2026-12-10-current-ui/barn-cspace-comparison.png)
 
 The raw and C-space maps use separate valid endpoints; compare algorithms within each map rather than treating their timings as a controlled comparison between map representations. C-space is imported as supplied, without additional obstacle inflation.
 
@@ -49,43 +44,19 @@ The raw and C-space maps use separate valid endpoints; compare algorithms within
 
 BFS, UCS, and IDS tied for the shortest route on each map. On `map_1.png`, BFS and UCS each expanded 211 nodes, DLS expanded 913, and IDS expanded 3,710. The December run used one trial per algorithm per map, so its timing measurements describe those individual trials.
 
-![December 10 comparison dialog showing all five algorithm results and the timing chart for map_1.png](docs/experiments/2026-12-10-custom/algorithm-comparison.png)
+![Custom-image comparison showing all five algorithm results and the timing chart for map_1.png](docs/experiments/2026-12-10-current-ui/algorithm-comparison.png)
 
 ## Reproducing the comparisons
 
 With the runtime dependencies installed, run this command from the repository root. Choose a new output directory for each run.
 
 ```powershell
-python tools/capture_readme_run.py --output docs/experiments/repeat-run
+python tools/capture_readme_run.py --desktop --output docs/experiments/repeat-run
 ```
 
-The script opens the Qt interface offscreen, uses the maps and settings above, validates each path, and saves screenshots, CSV and JSON exports, and setup metadata. Add `--desktop` to show the window. Timings and run identifiers vary between executions. The archived setup files record source-map SHA-256 hashes and environment versions. [Custom-image setup](docs/experiments/2026-11-17/setup.json) and [BARN setup](docs/experiments/2026-11-17-barn/setup.json)
+The script opens the Qt window, uses the maps and settings above, validates each path, and saves screenshots, CSV and JSON exports, and setup metadata. Omit `--desktop` to run offscreen. Timings and run identifiers vary between executions. The setup file records source-map SHA-256 hashes and environment versions. [Run setup](docs/experiments/2026-12-10-current-ui/setup.json) and [experiment history](docs/experiments/2026-12-10-current-ui/experiments.csv)
 
 Planned improvements include repeated trials with mean and standard-deviation reporting, more maps and unreachable-goal cases, A* search, and robot-clearance-aware grid generation.
-
-## Contents
-
-- [Application screenshots and test setup](#application-screenshots-and-test-setup)
-  - [Custom images page](#custom-images-page)
-- [Short comparison analysis](#short-comparison-analysis)
-- [Reproducing the comparisons](#reproducing-the-comparisons)
-- [Objectives and features](#objectives-and-features)
-- [Technology stack](#technology-stack)
-- [Installation](#installation)
-- [Run](#run)
-- [Application pages and controls](#application-pages-and-controls)
-- [Custom-image workflow](#custom-image-workflow)
-- [Preprocessing and resolution settings](#preprocessing-and-resolution-settings)
-- [Occupancy-grid conventions](#occupancy-grid-conventions)
-- [Algorithms](#algorithms)
-- [Performance metrics](#performance-metrics)
-- [Experimental protocol](#experimental-protocol)
-- [BARN dataset](#barn-dataset)
-- [Experiment files](#experiment-files)
-- [Project structure](#project-structure)
-- [Testing](#testing)
-- [Troubleshooting](#troubleshooting)
-- [Known limitations](#known-limitations)
 
 ## Objectives and features
 
@@ -325,7 +296,7 @@ views/main.qml                    # Application shell and page navigation
 views/components/                 # Reusable views, grid controls, comparison dialog
 tests/                            # Unit, real-dataset, and offscreen Qt integration tests
 tools/capture_readme_run.py        # Repeat the documented runs and capture the real UI
-docs/experiments/2026-11-17/        # Screenshots, measured exports, and setup metadata
+docs/experiments/                  # Screenshots, measured exports, and setup metadata
 data/maps/                        # Local example images
 data/dataset/                     # Supplied BARN files
 data/experiments.csv               # Generated experiment history
