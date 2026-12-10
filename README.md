@@ -14,17 +14,22 @@ On **2026-12-10**, the Qt application started and exited successfully on Windows
 | BARN library (raw) | `data/dataset/grid_files/grid_0.npy` | 30x30 | `(3, 3)` | `(10, 10)` | 14 | 108 | 30 | 14 | 14 |
 | BARN library (C-space) | `data/dataset/cspace_files/cspace_0.npy` | 30x30 | `(5, 8)` | `(15, 22)` | 24 | 56 | 30 | 24 | 24 |
 
-The table reports path length in moves. The custom map used default Otsu preprocessing, dark obstacles, no morphology, **64-pixel cells**, and a **50% obstacle threshold**. The archived screenshots from **2026-11-17** show the BFS routes with explored cells enabled. That run used the same map settings and endpoints, and reported the same path lengths.
+The table reports path length in moves.
 
-Archived exports from **2026-11-17** are available for each comparison.
+### Custom images page
 
-- Custom images [CSV](docs/experiments/2026-11-17/custom-comparison.csv) and [JSON](docs/experiments/2026-11-17/custom-comparison.json)
+The **2026-12-10** run used `data/maps/map_1.png` with default Otsu preprocessing, dark obstacles, no morphology, **64-pixel cells**, and a **50% obstacle threshold**. The resulting **20 × 20** grid had **118 occupied** and **282 free** cells. The screenshot shows the original image, binary preview, and the 17-move BFS route from `(10, 4)` to `(4, 15)` with explored cells enabled.
+
+![Custom images page showing the original map, binary preview, and 17-move BFS route on the occupancy grid](docs/experiments/2026-12-10-custom/custom-images.png)
+
+All five algorithms found a route in the same run. [CSV results](docs/experiments/2026-12-10-custom/custom-comparison.csv) and [JSON results](docs/experiments/2026-12-10-custom/custom-comparison.json)
+
+### BARN library screenshots
+
+The BARN screenshots and exports are from **2026-11-17**. That run used the same endpoints as the December run and reported the same path lengths.
+
 - BARN raw grid [CSV](docs/experiments/2026-11-17-barn/barn-comparison.csv) and [JSON](docs/experiments/2026-11-17-barn/barn-comparison.json)
 - BARN C-space grid [CSV](docs/experiments/2026-11-17-barn/barn-cspace-comparison.csv) and [JSON](docs/experiments/2026-11-17-barn/barn-cspace-comparison.json)
-
-**Custom images page**
-
-![Custom images page showing map_1.png, its binary preview, and the 17-move BFS route](docs/experiments/2026-11-17/custom-images.png)
 
 **BARN library: raw map and comparison**
 
@@ -44,7 +49,7 @@ The raw and C-space maps use separate valid endpoints; compare algorithms within
 
 BFS, UCS, and IDS tied for the shortest route on each map. On `map_1.png`, BFS and UCS each expanded 211 nodes, DLS expanded 913, and IDS expanded 3,710. The December run used one trial per algorithm per map, so its timing measurements describe those individual trials.
 
-![Actual algorithm comparison dialog with all five results and timing chart for map_1.png](docs/experiments/2026-11-17/algorithm-comparison.png)
+![December 10 comparison dialog showing all five algorithm results and the timing chart for map_1.png](docs/experiments/2026-12-10-custom/algorithm-comparison.png)
 
 ## Reproducing the comparisons
 
@@ -61,6 +66,7 @@ Planned improvements include repeated trials with mean and standard-deviation re
 ## Contents
 
 - [Application screenshots and test setup](#application-screenshots-and-test-setup)
+  - [Custom images page](#custom-images-page)
 - [Short comparison analysis](#short-comparison-analysis)
 - [Reproducing the comparisons](#reproducing-the-comparisons)
 - [Objectives and features](#objectives-and-features)
@@ -167,9 +173,9 @@ The start marker is amber and labeled **S**; the goal marker is teal and labeled
 
 ## Custom-image workflow
 
-1. Open **Custom images** and load a PNG, JPG, or JPEG environment image.
-2. Inspect the original and binary previews. Adjust the preprocessing controls as needed. The default is lightly Gaussian-smoothed Otsu thresholding.
-3. Choose cell size and obstacle percentage, then **Generate occupancy grid**.
+1. Open **Custom images**, then click **Load environment image** to select a PNG, JPG, or JPEG.
+2. Inspect the original and binary previews. Click **Adjust image settings** to open the preprocessing controls. The default is lightly Gaussian-smoothed Otsu thresholding.
+3. Choose cell size and obstacle percentage, then click **Generate grid**. The button reads **Regenerate grid** once a grid exists.
 4. The first free cell becomes the initial start. Use **Set Start** and **Set Goal** to choose distinct free cells. **Clear** removes both selections.
 5. Choose an algorithm; configure a maximum depth in moves for DLS/IDS. Click **Run**.
 6. Inspect the red path and metrics. Enable **Show explored cells** for exploration. **Reset** clears the result while keeping endpoints; **Cancel** interrupts an active search.
