@@ -1,7 +1,7 @@
 [
   {
-    "record_id": "52e8ded9-8c2f-45f2-9bea-91355d92134b",
-    "timestamp_utc": "2026-12-10T07:55:43.809216+00:00",
+    "record_id": "9605091a-89dc-4e87-9670-22023d182b3f",
+    "timestamp_utc": "2026-12-10T08:01:11.787479+00:00",
     "map_identifier": "BARN/grid_0",
     "dataset_source": "BARN",
     "grid_rows": 30,
@@ -16,13 +16,13 @@
     "success_rate": 1.0,
     "path_length": 14,
     "path_cost": 14,
-    "execution_time_ms": 1.214,
+    "execution_time_ms": 1.469,
     "nodes_expanded": 165,
     "peak_frontier_size": 20
   },
   {
-    "record_id": "a6ad5939-c86b-4b32-8506-35bc1dca20c6",
-    "timestamp_utc": "2026-12-10T07:55:43.810171+00:00",
+    "record_id": "ffc53a25-2a6f-4f2b-aa94-c63d862d250e",
+    "timestamp_utc": "2026-12-10T08:01:11.788949+00:00",
     "map_identifier": "BARN/grid_0",
     "dataset_source": "BARN",
     "grid_rows": 30,
@@ -37,13 +37,13 @@
     "success_rate": 1.0,
     "path_length": 108,
     "path_cost": 108,
-    "execution_time_ms": 0.8589,
+    "execution_time_ms": 1.3207,
     "nodes_expanded": 143,
     "peak_frontier_size": 141
   },
   {
-    "record_id": "1e98b6e7-cecd-4f56-af02-ca6fe197d8f8",
-    "timestamp_utc": "2026-12-10T07:55:43.812573+00:00",
+    "record_id": "04c08f90-0e80-40ad-8578-9eaa9c0561ae",
+    "timestamp_utc": "2026-12-10T08:01:11.792809+00:00",
     "map_identifier": "BARN/grid_0",
     "dataset_source": "BARN",
     "grid_rows": 30,
@@ -60,13 +60,13 @@
     "success_rate": 1.0,
     "path_length": 30,
     "path_cost": 30,
-    "execution_time_ms": 2.3242,
+    "execution_time_ms": 3.7109,
     "nodes_expanded": 227,
     "peak_frontier_size": 29
   },
   {
-    "record_id": "aab86fc9-f762-47f5-90a1-aa4f28571d28",
-    "timestamp_utc": "2026-12-10T07:55:43.837006+00:00",
+    "record_id": "66d19e7c-4bfa-47c0-adfb-bbd8417cb956",
+    "timestamp_utc": "2026-12-10T08:01:11.810402+00:00",
     "map_identifier": "BARN/grid_0",
     "dataset_source": "BARN",
     "grid_rows": 30,
@@ -83,13 +83,13 @@
     "success_rate": 1.0,
     "path_length": 14,
     "path_cost": 14,
-    "execution_time_ms": 24.3114,
+    "execution_time_ms": 17.4326,
     "nodes_expanded": 1856,
     "peak_frontier_size": 25
   },
   {
-    "record_id": "78157683-99e1-453b-b7ec-817dedab6193",
-    "timestamp_utc": "2026-12-10T07:55:43.839452+00:00",
+    "record_id": "8c5c73e4-1e0e-451b-9c71-6d5a04544a70",
+    "timestamp_utc": "2026-12-10T08:01:11.812758+00:00",
     "map_identifier": "BARN/grid_0",
     "dataset_source": "BARN",
     "grid_rows": 30,
@@ -104,7 +104,7 @@
     "success_rate": 1.0,
     "path_length": 14,
     "path_cost": 14,
-    "execution_time_ms": 2.2531,
+    "execution_time_ms": 2.0847,
     "nodes_expanded": 165,
     "peak_frontier_size": 20
   }

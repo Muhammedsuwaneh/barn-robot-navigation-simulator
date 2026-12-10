@@ -6,7 +6,7 @@ The project supports course experiments with custom images and compatible maps f
 
 ## Application screenshots and test setup
 
-All six screenshots were captured from the native Windows Qt window at **1600 × 1000** on **2026-12-10**, using commit `3a3ec76`. The same run exercised **Custom images** and **BARN library** and produced the comparison exports linked below. All 15 searches returned valid paths. The capture script verified each path's endpoints, free cells, adjacent moves, and matching length and cost. The comparisons used four-directional unit-cost movement and a DLS/IDS depth limit of **30**. Coordinates are zero-based `(row, column)`.
+All six screenshots were captured from the native Windows Qt window at **1600 × 1000** on **2026-12-10**. The same run exercised **Custom images** and **BARN library** and produced the comparison exports linked below. All 15 searches returned valid paths. The capture script verified each path's endpoints, free cells, adjacent moves, and matching length and cost. The comparisons used four-directional unit-cost movement and a DLS/IDS depth limit of **30**. Coordinates are zero-based `(row, column)`.
 
 | Page | Source map | Grid | Start | Goal | BFS | DFS | DLS | IDS | UCS |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -18,9 +18,9 @@ The table reports path length in moves.
 
 ### Custom images page
 
-The test used `data/maps/map_1.png` with default Otsu preprocessing, dark obstacles, no morphology, **64-pixel cells**, and a **50% obstacle threshold**. The resulting **20 × 20** grid had **118 occupied** and **282 free** cells. The screenshot shows the original image, binary preview, and the 17-move BFS route from `(10, 4)` to `(4, 15)` with explored cells enabled.
+The test loaded the [warehouse image](data/maps/map_1.png) on **Custom images** and clicked **Generate grid**, then **Regenerate grid**. It used default Otsu preprocessing, dark obstacles, **64-pixel cells**, and a **50% obstacle threshold**. The regenerated **20 × 20** occupancy grid had **118 occupied** and **282 free** cells. The screenshot shows the 17-move BFS route from `(10, 4)` to `(4, 15)`.
 
-![Custom images page showing the original map, binary preview, and 17-move BFS route on the occupancy grid](docs/experiments/2026-12-10-current-ui/custom-images.png)
+![Custom images page showing the warehouse image, its binary preview, and the 17-move BFS route on the regenerated occupancy grid](docs/experiments/2026-12-10-current-ui/custom-images.png)
 
 Custom-image comparison exports. [CSV results](docs/experiments/2026-12-10-current-ui/custom-comparison.csv) and [JSON results](docs/experiments/2026-12-10-current-ui/custom-comparison.json)
 
@@ -42,9 +42,9 @@ The raw and C-space maps use separate valid endpoints; compare algorithms within
 
 ## Short comparison analysis
 
-BFS, UCS, and IDS tied for the shortest route on each map. On `map_1.png`, BFS and UCS each expanded 211 nodes, DLS expanded 913, and IDS expanded 3,710. The December run used one trial per algorithm per map, so its timing measurements describe those individual trials.
+BFS, UCS, and IDS tied for the shortest route on each map. On the regenerated warehouse grid, they found routes of 17 moves. DFS returned a 45-move route and DLS returned a 29-move route. The run used one trial per algorithm per map, so the timing measurements describe those individual trials.
 
-![Custom-image comparison showing all five algorithm results and the timing chart for map_1.png](docs/experiments/2026-12-10-current-ui/algorithm-comparison.png)
+![Custom-image comparison showing all five algorithm results and the timing chart for the regenerated warehouse grid](docs/experiments/2026-12-10-current-ui/algorithm-comparison.png)
 
 ## Reproducing the comparisons
 

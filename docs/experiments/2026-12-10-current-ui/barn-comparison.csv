@@ -1,6 +1,6 @@
 record_id,timestamp_utc,map_identifier,dataset_source,grid_rows,grid_columns,start_row,start_column,goal_row,goal_column,algorithm,parameters,success,success_rate,path_length,path_cost,execution_time_ms,nodes_expanded,peak_frontier_size
-52e8ded9-8c2f-45f2-9bea-91355d92134b,2026-12-10T07:55:43.809216+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,BFS,{},True,1.0,14,14,1.214,165,20
-a6ad5939-c86b-4b32-8506-35bc1dca20c6,2026-12-10T07:55:43.810171+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,DFS,{},True,1.0,108,108,0.8589,143,141
-1e98b6e7-cecd-4f56-af02-ca6fe197d8f8,2026-12-10T07:55:43.812573+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,DLS,"{""max_depth"": 30}",True,1.0,30,30,2.3242,227,29
-aab86fc9-f762-47f5-90a1-aa4f28571d28,2026-12-10T07:55:43.837006+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,IDS,"{""max_depth"": 30}",True,1.0,14,14,24.3114,1856,25
-78157683-99e1-453b-b7ec-817dedab6193,2026-12-10T07:55:43.839452+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,UCS,{},True,1.0,14,14,2.2531,165,20
+9605091a-89dc-4e87-9670-22023d182b3f,2026-12-10T08:01:11.787479+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,BFS,{},True,1.0,14,14,1.469,165,20
+ffc53a25-2a6f-4f2b-aa94-c63d862d250e,2026-12-10T08:01:11.788949+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,DFS,{},True,1.0,108,108,1.3207,143,141
+04c08f90-0e80-40ad-8578-9eaa9c0561ae,2026-12-10T08:01:11.792809+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,DLS,"{""max_depth"": 30}",True,1.0,30,30,3.7109,227,29
+66d19e7c-4bfa-47c0-adfb-bbd8417cb956,2026-12-10T08:01:11.810402+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,IDS,"{""max_depth"": 30}",True,1.0,14,14,17.4326,1856,25
+8c5c73e4-1e0e-451b-9c71-6d5a04544a70,2026-12-10T08:01:11.812758+00:00,BARN/grid_0,BARN,30,30,3,3,10,10,UCS,{},True,1.0,14,14,2.0847,165,20

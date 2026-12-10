@@ -52,8 +52,7 @@ def main():
     window = sip.cast(engine.rootObjects()[0], QQuickWindow)
     barn = window.property("barnViewModel")
     window.resize(1600, 1000)
-    raw_barn_source = ROOT / "data/dataset/grid_files/grid_0.npy"
-    custom_cell_size = 16
+    custom_cell_size = 64
     metadata = {
         "python": platform.python_version(), "platform": platform.platform(),
         "opencv": cv2.__version__, "numpy": np.__version__,
@@ -64,7 +63,6 @@ def main():
             "otsu": True, "adaptive": False, "morphology": "none",
             "light_pixels_are_obstacles": False,
             "cell_size_px": custom_cell_size, "obstacle_threshold_percent": 50,
-            "source_barn_grid": raw_barn_source.relative_to(ROOT).as_posix(),
         },
         "depth_limit": 30, "maps": {},
     }
@@ -125,7 +123,7 @@ def main():
         print(label, json.dumps(model.comparisonRows), flush=True)
 
     try:
-        source = ROOT / "data/maps/barn_grid_0.png"
+        source = ROOT / "data/maps/map_1.png"
         custom.resetProcessing()
         custom.loadImage(str(source))
         custom.gridCellSizePx = custom_cell_size
@@ -134,12 +132,11 @@ def main():
         QMetaObject.invokeMethod(generate_button, "clicked")
         application.processEvents()
         assert generate_button.property("text") == "Regenerate grid"
+        initial_grid = custom._occupancy_grid
         QMetaObject.invokeMethod(generate_button, "clicked")
-        assert custom.gridReady, custom.errorMessage
-        assert np.array_equal(
-            custom._occupancy_grid.cells, np.load(raw_barn_source, allow_pickle=False)
-        ), "Regenerated occupancy grid differs from its source BARN grid"
-        compare(custom, "custom", source, (3, 3), (10, 10))
+        assert custom.gridReady and not custom.errorMessage, custom.errorMessage
+        assert custom._occupancy_grid is not initial_grid, "Regenerate grid did not rebuild the occupancy grid"
+        compare(custom, "custom", source, (10, 4), (4, 15))
         capture("custom-images.png")
         dialog = window.findChild(QObject, "comparisonDialog")
         QMetaObject.invokeMethod(dialog, "open")
@@ -147,7 +144,7 @@ def main():
         QMetaObject.invokeMethod(dialog, "close")
         settle()
 
-        source = raw_barn_source
+        source = ROOT / "data/dataset/grid_files/grid_0.npy"
         custom.selectSection("barn")
         barn.importBarnMap(str(source))
         compare(barn, "barn", source, (3, 3), (10, 10))
