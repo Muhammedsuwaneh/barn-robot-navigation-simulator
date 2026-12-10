@@ -18,13 +18,21 @@ The table reports path length in moves.
 
 ### Custom images page
 
-The test loaded the [warehouse image](data/maps/map_1.png) on **Custom images** and clicked **Generate grid**, then **Regenerate grid**. It used default Otsu preprocessing, dark obstacles, **64-pixel cells**, and a **50% obstacle threshold**. The regenerated **20 × 20** occupancy grid had **118 occupied** and **282 free** cells. The screenshot shows the 17-move BFS route from `(10, 4)` to `(4, 15)`.
+The **Occupancy grid** on the right was generated from the warehouse photo on the left. To reproduce it in the app:
+
+1. On **Custom images**, click **Load environment image** and select [`data/maps/map_1.png`](data/maps/map_1.png).
+2. Keep the default Otsu preprocessing for dark obstacles. Set **Cell size** to **64 px** and **Obstacle** to **50%**.
+3. Click **Generate grid**, then click **Regenerate grid** to rebuild it from the binary preview. The resulting **20 × 20** grid has **118 occupied cells** and **282 free cells**.
+
+The screenshot includes the 17-move BFS route from `(10, 4)` to `(4, 15)`.
 
 ![Custom images page showing the warehouse image, its binary preview, and the 17-move BFS route on the regenerated occupancy grid](docs/experiments/2026-12-10-current-ui/custom-images.png)
 
 Custom-image comparison exports. [CSV results](docs/experiments/2026-12-10-current-ui/custom-comparison.csv) and [JSON results](docs/experiments/2026-12-10-current-ui/custom-comparison.json)
 
 ### BARN library screenshots
+
+These screenshots show the **BARN library** importing the supplied NumPy occupancy grids directly.
 
 **BARN raw grid.** [CSV results](docs/experiments/2026-12-10-current-ui/barn-comparison.csv) and [JSON results](docs/experiments/2026-12-10-current-ui/barn-comparison.json)
 
