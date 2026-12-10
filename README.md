@@ -6,15 +6,21 @@ The project supports course experiments with custom images and compatible maps f
 
 ## Application screenshots and test setup
 
-The actual Qt application was run on **2026-11-17** using its offscreen platform at 1600x1000. All five algorithms (BFS, DFS, DLS, IDS, UCS) were compared once on each map below; every returned path was checked for correct endpoints, free cells, adjacent moves, and matching length/cost. All comparisons used four-directional unit-cost movement and a DLS/IDS depth limit of **30**. Coordinates are zero-based `(row, column)`.
+On **2026-12-10**, the Qt application started and exited successfully on Windows using the offscreen platform. A separate run at 1600x1000 exercised **Custom images** and **BARN library**. All five algorithms (BFS, DFS, DLS, IDS, UCS) found valid paths on each of the three maps. Each path was checked for correct endpoints, free cells, adjacent moves, and matching length and cost. Each map produced five matching CSV and JSON records. All comparisons used four-directional unit-cost movement and a DLS/IDS depth limit of **30**. Coordinates are zero-based `(row, column)`.
 
-| Page | Source map | Grid | Start | Goal | Results |
-| --- | --- | --- | --- | --- | --- |
-| Custom images | `data/maps/map_1.png` | 20x20 | `(10, 4)` | `(4, 15)` | 5/5 found a route; [CSV](docs/experiments/2026-11-17/custom-comparison.csv), [JSON](docs/experiments/2026-11-17/custom-comparison.json) |
-| BARN library (raw) | `data/dataset/grid_files/grid_0.npy` | 30x30 | `(3, 3)` | `(10, 10)` | 5/5 found a route; [CSV](docs/experiments/2026-11-17-barn/barn-comparison.csv), [JSON](docs/experiments/2026-11-17-barn/barn-comparison.json) |
-| BARN library (C-space) | `data/dataset/cspace_files/cspace_0.npy` | 30x30 | `(5, 8)` | `(15, 22)` | 5/5 found a route; [CSV](docs/experiments/2026-11-17-barn/barn-cspace-comparison.csv), [JSON](docs/experiments/2026-11-17-barn/barn-cspace-comparison.json) |
+| Page | Source map | Grid | Start | Goal | BFS | DFS | DLS | IDS | UCS |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Custom images | `data/maps/map_1.png` | 20x20 | `(10, 4)` | `(4, 15)` | 17 | 45 | 29 | 17 | 17 |
+| BARN library (raw) | `data/dataset/grid_files/grid_0.npy` | 30x30 | `(3, 3)` | `(10, 10)` | 14 | 108 | 30 | 14 | 14 |
+| BARN library (C-space) | `data/dataset/cspace_files/cspace_0.npy` | 30x30 | `(5, 8)` | `(15, 22)` | 24 | 56 | 30 | 24 | 24 |
 
-The custom map used default Otsu preprocessing, dark obstacles, no morphology, **64-pixel cells**, and a **50% obstacle threshold**. These settings produce a coarse image-derived grid; the route validates that grid rather than physical robot clearance in the photograph. Screenshots show the BFS route with explored cells enabled.
+The table reports path length in moves. The custom map used default Otsu preprocessing, dark obstacles, no morphology, **64-pixel cells**, and a **50% obstacle threshold**. The archived screenshots from **2026-11-17** show the BFS routes with explored cells enabled. That run used the same map settings and endpoints, and reported the same path lengths.
+
+Archived exports from **2026-11-17** are available for each comparison.
+
+- Custom images [CSV](docs/experiments/2026-11-17/custom-comparison.csv) and [JSON](docs/experiments/2026-11-17/custom-comparison.json)
+- BARN raw grid [CSV](docs/experiments/2026-11-17-barn/barn-comparison.csv) and [JSON](docs/experiments/2026-11-17-barn/barn-comparison.json)
+- BARN C-space grid [CSV](docs/experiments/2026-11-17-barn/barn-cspace-comparison.csv) and [JSON](docs/experiments/2026-11-17-barn/barn-cspace-comparison.json)
 
 **Custom images page**
 
@@ -36,19 +42,27 @@ The raw and C-space maps use separate valid endpoints; compare algorithms within
 
 ## Short comparison analysis
 
-On `map_1.png`, all five algorithms succeeded: BFS, UCS, and IDS found 17-move routes, compared with DFS's 45 and DLS's 29. BFS and UCS each expanded 211 nodes, while DLS expanded 913 and IDS 3,710; their measured times were 1.236, 1.924, 11.227, and 36.297 ms respectively (DFS: 2.051 ms). On BARN `grid_0`, BFS/UCS/IDS found 14-move routes versus DFS's 108 and DLS's 30; on `cspace_0`, they found 24-move routes versus DFS's 56 and DLS's 30. All five succeeded on both BARN maps. BFS/UCS offered short paths with fewer expansions than IDS on these inputs; these single trials do not establish a general timing ranking.
+BFS, UCS, and IDS tied for the shortest route on each map. On `map_1.png`, BFS and UCS each expanded 211 nodes, DLS expanded 913, and IDS expanded 3,710. The December run used one trial per algorithm per map, so its timing measurements describe those individual trials.
 
 ![Actual algorithm comparison dialog with all five results and timing chart for map_1.png](docs/experiments/2026-11-17/algorithm-comparison.png)
 
-## Plans to improve and Reproductiblity
+## Reproducing the comparisons
 
-Planned improvements include repeated trials with mean/standard-deviation reporting, more maps and unreachable-goal cases, A* search, and robot-clearance-aware grid generation. To reproduce these comparisons, install the recorded dependency versions above and run `python tools/capture_readme_run.py --output docs/experiments/repeat-run` from the repository root, choosing a new output directory each time. The script launches the real Qt interface offscreen, applies the exact maps, settings, endpoints, algorithm order, and depth limit above, validates all paths, and saves screenshots and CSV/JSON results for the custom image and both BARN map families; add `--desktop` to show its window. Setup metadata for the [original run](docs/experiments/2026-11-17/setup.json) and [extended BARN run](docs/experiments/2026-11-17-barn/setup.json) records source-map SHA-256 hashes and environment versions; timings and run identifiers will vary between executions.
+With the runtime dependencies installed, run this command from the repository root. Choose a new output directory for each run.
+
+```powershell
+python tools/capture_readme_run.py --output docs/experiments/repeat-run
+```
+
+The script opens the Qt interface offscreen, uses the maps and settings above, validates each path, and saves screenshots, CSV and JSON exports, and setup metadata. Add `--desktop` to show the window. Timings and run identifiers vary between executions. The archived setup files record source-map SHA-256 hashes and environment versions. [Custom-image setup](docs/experiments/2026-11-17/setup.json) and [BARN setup](docs/experiments/2026-11-17-barn/setup.json)
+
+Planned improvements include repeated trials with mean and standard-deviation reporting, more maps and unreachable-goal cases, A* search, and robot-clearance-aware grid generation.
 
 ## Contents
 
 - [Application screenshots and test setup](#application-screenshots-and-test-setup)
 - [Short comparison analysis](#short-comparison-analysis)
-- [Plans to improve and Reproductiblity](#plans-to-improve-and-reproductiblity)
+- [Reproducing the comparisons](#reproducing-the-comparisons)
 - [Objectives and features](#objectives-and-features)
 - [Technology stack](#technology-stack)
 - [Installation](#installation)
@@ -329,7 +343,7 @@ All 600 supplied BARN occupancy maps are validated with before/after file hashes
 
 ### Recorded validation
 
-The last recorded integration run on **2026-11-17** passed **72 tests**. Python bytecode compilation succeeded and `pip check` reported no broken requirements. The tested Windows environment used Python 3.13.12, PyQt6/Qt 6.12.0, opencv-python 5.0.0.93, and NumPy 2.5.4. These are recorded environment versions, not pinned dependency requirements or cross-platform test claims.
+On **2026-12-10**, all **72 tests** passed, including the full Custom images workflow, BARN selection and comparison, and independent page state. Python bytecode compilation and `pip check` passed. The offscreen Qt tests ran on Windows 11 using Python 3.13.12, PyQt6 and Qt 6.12.0, OpenCV 5.0.0, and NumPy 2.5.4.
 
 The suite checks small and larger maps, malformed inputs, all-occupied grids, invalid endpoint types, occupied endpoints, unreachable goals, depth cutoffs, and start equal to goal at API level. It also checks that a Qt timer continues firing during background execution, cancellation does not log partial trials, map replacement rejects late results, and shutdown interrupts active workers. Layout tests cover 1080x720 to 3840x2160 windows. Test durations are not algorithm benchmark measurements.
 
